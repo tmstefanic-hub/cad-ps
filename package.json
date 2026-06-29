@@ -1,7 +1,7 @@
 {
   "name": "cad-ps",
-  "version": "0.1.0",
-  "description": "CAD namizna aplikacija (Electron)",
+  "version": "0.2.0",
+  "description": "CAD za požarne in evakuacijske načrte z AI uvozom skice (Electron)",
   "main": "main.js",
   "scripts": {
     "start": "set \"ELECTRON_RUN_AS_NODE=\" && electron .",

@@ -3,30 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CSP: dovoli le lokalne vire -->
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
-  <title>CAD-PS</title>
+  <title>CAD-PS — Požarni in evakuacijski načrti</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header id="orodjarna">
     <span class="logo">CAD-PS</span>
     <div class="orodja">
-      <button data-orodje="izberi" class="aktivno" title="Izberi (V)">Izberi</button>
-      <button data-orodje="crta" title="Črta (L)">Črta</button>
-      <button data-orodje="pravokotnik" title="Pravokotnik (R)">Pravokotnik</button>
-      <button data-orodje="krog" title="Krog (C)">Krog</button>
-      <span class="locilo"></span>
-      <button id="pocistiBtn" title="Počisti vse">Počisti</button>
+      <button data-orodje="izberi" class="aktivno" title="Izberi / premakni (V)">▖ Izberi</button>
+      <button data-orodje="zid" title="Zid / črta (L)">／ Zid</button>
+      <button data-orodje="pravokotnik" title="Pravokotnik (R)">▭ Pravokotnik</button>
+      <button data-orodje="pot" title="Evakuacijska pot (P)">➜ Pot</button>
     </div>
+    <span class="locilo"></span>
+    <button id="uvoziBtn" title="Uvozi skenirano skico in jo samodejno preriši">⤓ Uvozi skico (AI)</button>
+    <button id="pocistiBtn" title="Počisti vse">🗑 Počisti</button>
+    <button id="nastavitveBtn" title="Nastavitve (API ključ)">⚙ Nastavitve</button>
     <span id="statusKoordinate" class="status">x: 0, y: 0</span>
   </header>
 
-  <main>
-    <canvas id="platno"></canvas>
-  </main>
+  <div id="delovniProstor">
+    <aside id="stranskiPanel">
+      <section class="panel-sklop">
+        <h3>Sloji</h3>
+        <ul id="seznamSlojev"></ul>
+      </section>
+      <section class="panel-sklop">
+        <h3>Požarni simboli</h3>
+        <div id="paletaSimbolov"></div>
+        <p class="namig">Klikni simbol, nato klikni na načrt, da ga postaviš.</p>
+      </section>
+      <section class="panel-sklop">
+        <h3>Podlaga (skica)</h3>
+        <label class="vrstica"><input type="checkbox" id="ozadjeVidno" checked /> Prikaži skico</label>
+        <label class="vrstica">Prosojnost
+          <input type="range" id="ozadjeProsojnost" min="0" max="100" value="55" />
+        </label>
+      </section>
+    </aside>
 
-  <script src="renderer.js"></script>
+    <main>
+      <canvas id="platno"></canvas>
+    </main>
+  </div>
+
+  <!-- Modalno: Nastavitve -->
+  <div id="modalNastavitve" class="modal skrito">
+    <div class="modal-vsebina">
+      <h2>Nastavitve</h2>
+      <label class="polje">Anthropic API ključ
+        <input type="password" id="vnosKljuc" placeholder="sk-ant-..." autocomplete="off" />
+      </label>
+      <p id="statusKljuc" class="namig"></p>
+      <p class="namig">Ključ je shranjen lokalno na tem računalniku in se uporablja samo za prepoznavanje skic.</p>
+      <div class="modal-gumbi">
+        <button id="shraniKljucBtn" class="primarni">Shrani</button>
+        <button data-zapri-modal>Zapri</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skriti vnos za izbiro datoteke -->
+  <input type="file" id="vnosDatoteke" accept="image/png,image/jpeg,image/webp" class="skrito" />
+
+  <!-- Prekrivni indikator nalaganja -->
+  <div id="nalaganje" class="skrito"><div class="vrtavka"></div><span id="nalaganjeBesedilo">Analiziram skico…</span></div>
+
+  <script src="state.js"></script>
+  <script src="canvas.js"></script>
+  <script src="simboli.js"></script>
+  <script src="sloji.js"></script>
+  <script src="uvoz.js"></script>
+  <script src="nastavitve.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

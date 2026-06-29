@@ -1,9 +1,11 @@
-// Preload — varen most med glavnim procesom in renderer procesom.
-// Tukaj izpostaviš samo to, kar renderer res potrebuje (preko contextBridge).
-const { contextBridge } = require('electron');
+// Preload — varen most med glavnim in renderer procesom.
+// Renderer nima dostopa do Node.js; sem izpostavljene so samo te funkcije.
+const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('cad', {
-  verzija: '0.1.0',
-  // Primer: kasneje sem dodaš funkcije, npr. shranjevanje/odpiranje datotek
-  // preko ipcRenderer.invoke(...), da renderer ostane brez Node dostopa.
+  verzija: '0.2.0',
+  preberiKljuc: () => ipcRenderer.invoke('kljuc:preberi'),
+  shraniKljuc: (kljuc) => ipcRenderer.invoke('kljuc:shrani', kljuc),
+  analizirajSkico: (base64, mediaType) =>
+    ipcRenderer.invoke('skica:analiziraj', { base64, mediaType }),
 });
