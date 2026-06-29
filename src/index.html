@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CSP: dovoli le lokalne vire -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>CAD-PS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="orodjarna">
+    <span class="logo">CAD-PS</span>
+    <div class="orodja">
+      <button data-orodje="izberi" class="aktivno" title="Izberi (V)">Izberi</button>
+      <button data-orodje="crta" title="Črta (L)">Črta</button>
+      <button data-orodje="pravokotnik" title="Pravokotnik (R)">Pravokotnik</button>
+      <button data-orodje="krog" title="Krog (C)">Krog</button>
+      <span class="locilo"></span>
+      <button id="pocistiBtn" title="Počisti vse">Počisti</button>
+    </div>
+    <span id="statusKoordinate" class="status">x: 0, y: 0</span>
+  </header>
+
+  <main>
+    <canvas id="platno"></canvas>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
